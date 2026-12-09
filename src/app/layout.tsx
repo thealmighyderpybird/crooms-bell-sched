@@ -19,6 +19,7 @@ import '~/styles/colors.css';
 import '~/styles/cursor.css';
 import '~/styles/master.css';
 import { env } from '~/env';
+import ChristmasCorner from '~/components/christmas/main';
 
 const maintenance = false;
 
@@ -95,13 +96,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         return <html lang='en' className={Fonts[settings.font] + parseTheme(settings.theme)}>
         <body className={settings.accentColor ?? undefined}>
-        {maintenance ? <Maintenance/> : <AlertProvider>
+        {maintenance ? <Maintenance /> : <AlertProvider>
             <Header/>
             <main className='pt-13 pb-7.75'>{children}</main>
             <Footer/>{/*<EverythingTrigger/>*/}
             <Script src={statusPageURL}/>
             <div id='modal-portal'/>
             <FocusModeTrigger settings={settings} />
+            <ChristmasCorner />
             <EmbedMode />
         </AlertProvider>}
         </body>
@@ -116,6 +118,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <Script src={statusPageURL} />
                 <div id='modal-portal' />
                 <FocusModeTrigger settings={getDefaultSiteSettings()} />
+                <ChristmasCorner />
                 <EmbedMode />
             </AlertProvider> }
             </body>
