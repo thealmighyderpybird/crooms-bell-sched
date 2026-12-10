@@ -1,1 +1,1 @@
-export default 'https://radio.croomsbellschedule.com';
+export default 'https://radio.outsiderin.org';
